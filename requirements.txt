@@ -1,0 +1,14 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+torch
+lightgbm
+catboost
+astroML
+pytabkit
+tabpfn
+probmetrics
+autogluon
+xrfm
+tabicl

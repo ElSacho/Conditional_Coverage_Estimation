@@ -1,0 +1,31 @@
+{    
+    "load_name": "CASP",
+    "dtype": "float32",
+    "num_workers":0,
+    
+    "hidden_dim_model": 256,
+    "n_hidden_layers_model": 3,
+    "num_epochs_model": 250,
+    "lr_model": 1e-3,
+    "batch_size" : 64,
+
+    "hidden_dim_model_matrix_gaussian":256, 
+    "n_hidden_dim_matrix_gaussian":3,
+    "lr_matrix_gaussian": 0.001,
+    "num_epochs_gaussian":250,
+
+    "batch_size_mvcs":200,
+    "hidden_dim_model_matrix_mvcs":256, 
+    "n_hidden_dim_matrix_mvcs":3,
+    "num_epochs_mvcs":250,
+    "lr_center_mvcs":0.001,
+    "lr_matrix_mvcs":0.001,
+    "lr_q_mvcs":0.01,
+
+    "hidden_dim_hr":256,
+    "n_hidden_layers_hr":3,
+    "num_epochs_hr":250,
+    "lr_hr":0.001,
+
+    "max_epochs_multi":100
+}

@@ -1,0 +1,32 @@
+{    
+    "load_name": "scm20d",
+    "dtype": "float32",
+    "num_workers":0,
+    
+    "hidden_dim_model": 256,
+    "n_hidden_layers_model": 5,
+    "num_epochs_model": 250,
+    "lr_model": 5e-3,
+    "batch_size" : 64,
+
+    "hidden_dim_model_matrix_gaussian":256, 
+    "n_hidden_dim_matrix_gaussian":5,
+    "lr_matrix_gaussian": 5e-2,
+    "num_epochs_gaussian":250,
+
+    "batch_size_mvcs":200,
+    "hidden_dim_model_matrix_mvcs":256, 
+    "n_hidden_dim_matrix_mvcs":3,
+    "num_epochs_mvcs":250,
+    "lr_center_mvcs":0.001,
+    "lr_matrix_mvcs":5e-6,
+    "lr_q_mvcs":0.01,
+
+    "hidden_dim_hr":256,
+    "n_hidden_layers_hr":3,
+    "num_epochs_hr":250,
+    "lr_hr":0.001,
+
+    "max_epochs_multi":100
+
+}
