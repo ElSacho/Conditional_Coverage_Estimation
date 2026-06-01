@@ -4,7 +4,7 @@
     "num_workers":0,
     
     "hidden_dim_model": 256,
-    "n_hidden_layers_model": 5,
+    "n_hidden_layers_model": 3,
     "num_epochs_model": 250,
     "lr_model": 5e-3,
     "batch_size" : 64,

@@ -1,0 +1,23 @@
+#!/bin/bash
+#
+# array.sbatch
+#
+#SBATCH --gres=gpu:1
+#SBATCH --partition=gpu
+#SBATCH --job-name=taxi_array        # Job name
+#SBATCH --ntasks=1                   # Single task per job
+#SBATCH --cpus-per-task=8            # Number of CPUs
+#SBATCH --mem=64G                     # Memory
+#SBATCH --time=23:59:00              # Time limit
+#SBATCH --output=outputs_taxi/taxi_%A_%a.log      # Log file (%A=jobid, %a=array index)
+#SBATCH --array=0-9                  # Run array with 10 jobs (0 to 9)
+
+# Activate venv
+source /home/$USER/.bashrc
+source $HOME/miniconda3/bin/activate menv_ag
+
+# Move to project dir
+cd $HOME/Conditional_Coverage_Estimation/experiments/experiments_CP_strategies_benchmark/code
+
+# Run experiment
+python -u _generate_multi_reg_simultaneous_experiments_MOC1.py taxi $SLURM_ARRAY_TASK_ID

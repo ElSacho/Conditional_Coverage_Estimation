@@ -2,6 +2,8 @@
     "load_name": "bias",
     "dtype": "float32",
     "num_workers":0,
+
+    "max_epochs":100,
     
     "hidden_dim_model": 256,
     "n_hidden_layers_model": 3,

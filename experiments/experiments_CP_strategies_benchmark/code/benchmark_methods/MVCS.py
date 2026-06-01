@@ -10,6 +10,7 @@ import torch.optim as optim
 import torch
 import torch.nn as nn
 import numpy as np
+import math
 
 def get_p_indice_mu(y, f_x, Lambdas, alpha, q):
     """
@@ -248,6 +249,42 @@ def calculate_coverage(y, f_x, Lambdas, nu, q):
     count = torch.sum(values < nu)
 
     return count/len(values)
+
+class MatrixPredictorMVCS(nn.Module):
+    def __init__(self, input_dim, output_rows, output_cols, hidden_dim = 100, n_hidden_layers = 0, init_sigma=1.0):
+        super(MatrixPredictorMVCS, self).__init__()
+        assert(output_rows == output_cols)
+        self.y_dim = output_rows
+
+        self.fc = nn.Linear(input_dim, hidden_dim)
+        self.n_hidden_layers = n_hidden_layers
+        if n_hidden_layers > 0:
+            self.tab_hidden = nn.ModuleList([nn.Linear(hidden_dim, hidden_dim) for _ in range(n_hidden_layers)])
+        
+        num_chol = (self.y_dim * (self.y_dim + 1)) // 2
+        self.fc_chol = nn.Linear(hidden_dim, num_chol)
+        self.register_buffer('tril_indices', torch.tril_indices(self.y_dim, self.y_dim))
+        
+        with torch.no_grad():
+            diag_mask = (self.tril_indices[0] == self.tril_indices[1])
+            inv_softplus = math.log(math.exp(init_sigma) - 1)
+            self.fc_chol.bias[diag_mask] = inv_softplus
+    
+    def forward(self, x):
+        B = x.shape[0]
+        x = self.fc(x)
+        x = F.relu(x)
+        if self.n_hidden_layers > 0:
+            for hidden in self.tab_hidden:
+                x = F.relu(hidden(x))
+    
+        chol_flat = self.fc_chol(x)
+        L = torch.zeros(B, self.y_dim, self.y_dim, device=x.device)
+        L[:, self.tril_indices[0], self.tril_indices[1]] = chol_flat
+        diag_idx = torch.arange(self.y_dim, device=x.device)
+        L[:, diag_idx, diag_idx] = F.softplus(L[:, diag_idx, diag_idx]) + 1e-6
+        return  L
+   
 
 class MVCSPredictor:
     def __init__(self, center_model, matrix_model, q=torch.tensor(2.0, requires_grad=True)):
